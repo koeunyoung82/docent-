@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>나의 도슨트 워크북 — 붓끝에서 목소리로</title>
+<meta property="og:title" content="나의 도슨트 워크북">
+<meta property="og:description" content="붓끝에서 목소리로 — 청소년 도슨트의 횡성 이야기 · 6회차 디지털 워크지">
+<style>
+:root{
+  --bg:#E8EFEA; --paper:#FFFDF7; --ink:#26323A; --teal:#2F7E72; --teal-d:#23615A;
+  --hl:#FFE066; --coral:#E96D4F; --mute:#7C8A86; --line:#D8E2DC;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:15px;line-height:1.6;
+  padding-bottom:70px;-webkit-font-smoothing:antialiased}
+/* 프린트 스타일 */
+@media print{
+  nav,footer,.toolbar,#capModal,.toast,#save{display:none!important}
+  body{padding:0;background:#fff;font-size:12px}
+  .wrap{max-width:100%;padding:0 10px}
+  .page{display:block!important;page-break-after:always}
+  .card{border:1px solid #ccc;box-shadow:none;break-inside:avoid;margin:8px 0}
+  textarea,input.box,input.blank{border-color:#999!important;background:#f9f9f9}
+  .btn{display:none}
+  h1{font-size:20px}
+  header{padding:10px 0 4px}
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 8px}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--teal-d);font-weight:700}
+h1{font-size:27px;margin:2px 0 0;font-weight:800}
+.sub{font-size:12.5px;color:var(--mute);margin-top:2px;display:flex;justify-content:space-between}
+#save{color:var(--teal);min-width:80px;text-align:right}
+nav{position:sticky;top:0;z-index:5;background:rgba(232,239,234,.94);backdrop-filter:blur(4px);
+  display:flex;gap:4px;overflow-x:auto;padding:8px 14px;margin:0 -14px;-webkit-overflow-scrolling:touch}
+nav button{border:none;background:transparent;padding:8px 12px;border-radius:999px;font-size:14px;
+  color:var(--ink);white-space:nowrap;font-family:inherit;cursor:pointer}
+nav button.on{background:var(--teal);color:#fff;font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:18px 16px;margin:14px 0;box-shadow:0 2px 0 rgba(38,50,58,.06),0 10px 24px rgba(38,50,58,.05)}
+.sec-k{font-size:11px;letter-spacing:2px;color:var(--teal);font-weight:700}
+.sec-t{font-size:22px;font-weight:800;line-height:1.25;margin:2px 0 4px}
+.sec-h{font-size:13px;color:var(--mute);margin-bottom:12px}
+label.field{display:block;margin-bottom:13px}
+label.field b{display:block;font-size:14px;margin-bottom:6px}
+textarea,input.box{width:100%;font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+textarea:focus,input.box:focus{border-color:var(--teal)}
+textarea{resize:vertical}
+.blankline{font-size:17px;line-height:2.7}
+input.blank{border:none;border-bottom:3px solid var(--hl);background:transparent;outline:none;
+  font-family:inherit;font-size:17px;text-align:center;padding:0 2px;margin:0 3px;width:130px;color:var(--ink)}
+input.blank:focus{background:rgba(255,224,102,.35)}
+.tip{font-size:13px;background:rgba(255,224,102,.35);border-radius:10px;padding:10px 12px;line-height:1.7;margin-top:10px}
+.tip.teal{background:rgba(47,126,114,.08)}
+.chk{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;
+  background:#fff;padding:10px 12px;margin-bottom:8px;font-size:14.5px;cursor:pointer}
+.chk input{width:17px;height:17px;margin-top:3px;accent-color:var(--teal);flex:none}
+.chk.on{border-color:var(--teal);background:rgba(47,126,114,.08)}
+.btn{display:block;width:100%;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:700;
+  font-family:inherit;cursor:pointer;color:#fff;background:var(--teal)}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn+.btn{margin-top:8px}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+/* 타이머 */
+.timer{text-align:center;padding:6px 0}
+.timer .num{font-size:54px;font-weight:800}
+.timer.compact .num{font-size:38px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .5s linear}
+.trow{display:flex;gap:8px}
+.trow .btn{width:auto;flex:1}
+.timer.compact .trow .btn{font-size:14px;padding:10px 6px}
+/* 별점 */
+.stars{display:flex;gap:4px}
+.stars button{border:none;background:transparent;font-size:30px;line-height:1;padding:2px;cursor:pointer;
+  filter:grayscale(1) opacity(.35)}
+.stars button.on{filter:none}
+/* 벽 라벨 */
+.wall{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:6px;
+  padding:16px 16px;box-shadow:0 6px 16px rgba(38,50,58,.07)}
+.wall .wt{font-size:19px;font-weight:800}
+.wall .ws{font-size:12px;color:var(--mute);letter-spacing:1px;margin-top:2px}
+.wall .wb{font-size:14.5px;line-height:1.85;margin-top:10px;white-space:pre-wrap}
+.obs{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.obs .n{font-size:19px;font-weight:800;color:var(--teal);width:20px;flex:none}
+/* 페이지 하단 툴바 */
+.toolbar{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
+.toolbar .btn{flex:1;font-size:13px;padding:11px 4px;min-width:80px}
+/* 키워드 연습 — 내가 직접 고르기 */
+.kwbtns{display:flex;gap:8px;margin-bottom:12px}
+.kwbtns .btn{width:auto;flex:1;font-size:14px;padding:11px 6px}
+.kwrow{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.kwrow .kwnum{font-size:12px;font-weight:800;color:var(--coral);margin-bottom:6px}
+.kwwords{display:flex;flex-wrap:wrap;gap:6px}
+.kwword{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:5px 12px;font-size:14px;font-family:inherit;cursor:pointer}
+.kwword.on{border-color:var(--teal);background:var(--teal);color:#fff;font-weight:700}
+.kwchips{display:flex;flex-wrap:wrap;gap:6px}
+.kwchip{background:rgba(47,126,114,.12);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.kwsent{display:none;font-size:14px;margin-top:8px;line-height:1.7;border-top:1px dashed var(--line);padding-top:8px}
+.kwrow.open .kwsent{display:block}
+.kwrow.practice{cursor:pointer}
+.kwrow.practice.open{border-color:var(--teal)}
+.kwstage{font-size:13px;font-weight:700;color:var(--teal-d);background:rgba(47,126,114,.08);
+  border-radius:8px;padding:8px 10px;margin-bottom:10px;text-align:center}
+/* 시작 방식 고르기 */
+.styleopts{display:flex;gap:8px;margin-bottom:10px}
+.styleopt{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);text-align:center;line-height:1.4}
+.styleopt span{display:block;font-size:20px;margin-bottom:2px}
+.styleopt.on{border-color:var(--teal);background:rgba(47,126,114,.1);color:var(--teal-d)}
+.styleex{font-size:13.5px;background:#fff;border:1.5px dashed var(--teal);border-radius:10px;
+  padding:10px 12px;margin-bottom:10px;line-height:1.8}
+.styleex b{color:var(--teal-d)}
+/* 캡처 모달 */
+#capModal{position:fixed;inset:0;background:rgba(38,50,58,.75);z-index:20;display:none;
+  align-items:center;justify-content:center;flex-direction:column;padding:18px;gap:12px}
+#capModal img{max-width:100%;max-height:64vh;border-radius:10px;background:#fff}
+#capModal .hint{color:#fff;font-size:14px;text-align:center;line-height:1.6}
+#capModal .row{display:flex;gap:8px;width:100%;max-width:420px}
+#capModal .btn{flex:1;text-align:center;text-decoration:none;font-size:14px;padding:12px 6px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 0 24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.show{opacity:1}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">붓끝에서 목소리로 · 청소년 도슨트의 횡성 이야기</div>
+  <h1>나의 도슨트 워크북</h1>
+  <div class="sub"><span>관찰 · 질문 · 해석 · 전달, 6주의 기록</span><span id="save"></span></div>
+</header>
+
+<nav id="nav"></nav>
+
+<!-- 안내사항 -->
+<section class="page" id="p-info">
+
+  <div class="card" style="border-left:4px solid var(--teal)">
+    <div class="sec-k" style="color:var(--teal)">📱 워크북 사용 안내</div>
+    <div class="sec-t" style="font-size:18px">시작 전에 꼭 읽어요!</div>
+
+    <!-- 자동저장 안내 -->
+    <div style="background:rgba(47,126,114,.08);border-radius:12px;padding:14px 14px 12px;margin:14px 0 10px">
+      <div style="font-size:13px;font-weight:800;color:var(--teal-d);margin-bottom:8px">✅ 저장은 자동으로 돼요</div>
+      <div style="font-size:14px;line-height:1.8">글자를 입력하는 <b>순간순간 자동저장</b>돼요.<br>
+      별도 저장 버튼은 없어요.<br>
+      화면 오른쪽 상단에 <b style="color:var(--teal)">"저장됐어요 ✓"</b> 표시가 뜨면 저장된 거예요.</div>
+    </div>
+
+    <!-- 주의사항 -->
+    <div style="font-size:13px;font-weight:800;color:var(--coral);margin:14px 0 8px">🔴 이것만은 꼭 주의하세요!</div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:10px;padding:11px 13px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">① 브라우저(앱)를 바꾸면 내용이 사라져요</div>
+        <div style="font-size:13px;line-height:1.75;color:#555">데이터가 <b>처음 연 브라우저 안에만</b> 저장돼요.<br>
+        카톡 인앱 → 사파리로 바꾸면 빈 화면<br>
+        크롬 → 사파리로 바꿔도 빈 화면<br>
+        <b style="color:var(--coral)">→ 처음 연 브라우저 하나만 계속 쓰세요!</b></div>
+      </div>
+
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:10px;padding:11px 13px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">② 시크릿 모드(프라이빗 창)에서는 저장 안 돼요</div>
+        <div style="font-size:13px;color:#555">창을 닫으면 전부 사라져요.</div>
+      </div>
+
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:10px;padding:11px 13px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">③ 브라우저 데이터 삭제하면 사라져요</div>
+        <div style="font-size:13px;color:#555">설정 → 브라우저 캐시/데이터 지우기 하면 내용이 전부 삭제돼요.</div>
+      </div>
+
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:10px;padding:11px 13px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">④ 다른 기기(친구 폰·태블릿)에서는 안 보여요</div>
+        <div style="font-size:13px;color:#555">내 폰에만 저장되는 구조예요.</div>
+      </div>
+
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:10px;padding:11px 13px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">⑤ 폰 초기화·앱 업데이트 시 삭제될 수 있어요</div>
+        <div style="font-size:13px;color:#555">수업 중간에도 백업해두는 습관을 들여요.</div>
+      </div>
+
+    </div>
+
+    <!-- 백업 방법 -->
+    <div style="background:rgba(47,126,114,.08);border-radius:12px;padding:14px;margin-top:14px">
+      <div style="font-size:13px;font-weight:800;color:var(--teal-d);margin-bottom:10px">💡 내용 분실 방지 — 이렇게 백업하세요</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6">
+          <span style="font-size:17px;flex:none">📋</span>
+          <div><b>복사·카톡전송</b> 버튼 — 매 회차 끝날 때마다 선생님께 전송</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6">
+          <span style="font-size:17px;flex:none">📷</span>
+          <div><b>캡처저장</b> 버튼 — 사진첩에 백업</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6">
+          <span style="font-size:17px;flex:none">🖨️</span>
+          <div><b>워크지 프린트</b> 버튼 — 중요 회차는 인쇄 보관</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;background:#fff;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;border:1.5px solid var(--teal)">
+        🏆 <b>가장 안전한 방법</b><br>
+        매 수업 끝에 <b>📋 복사·카톡전송</b>으로 선생님께 보내두기!
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn" id="infoNext" style="margin-top:4px;font-size:16px">확인했어요! 워크북 시작하기 →</button>
+
+</section>
+
+<!-- 표지 -->
+<section class="page" id="p-cover">
+  <div class="card">
+    <div class="sec-k">COVER</div>
+    <div class="sec-t">나는 짝꿍 작품의 전속 도슨트!</div>
+    <div class="sec-h">도슨트는 자기 작품이 아니라 짝꿍(작가)의 작품을 소개하는 사람이에요.</div>
+    <div class="blankline">
+      나의 이름은 <input class="blank" data-k="me" placeholder="내 이름"> 입니다.<br>
+      나의 짝꿍(작가)은 <input class="blank" data-k="partner" placeholder="짝꿍 이름"> 입니다.<br>
+      우리 팀은 <input class="blank" data-k="team" placeholder="A / B / C" style="width:80px"> 팀!
+    </div>
+    <div class="tip">🤝 <b>작가의 권리 약속</b> — 해설 내용을 정하기 전에 작가에게 꼭 물어봐요. <b>"이렇게 소개해도 돼?"</b></div>
+  </div>
+
+  <!-- 주의사항 카드 -->
+  <div class="card" style="border-left:4px solid var(--coral)">
+    <div class="sec-k" style="color:var(--coral)">⚠️ 도슨트 스피치 주의사항</div>
+    <div class="sec-t" style="font-size:18px">이것만은 꼭 기억해요!</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px">
+      <!-- 피해야 할 표현 -->
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:12px;padding:12px 12px 10px">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--coral);margin-bottom:8px">🚫 피해야 할 표현</div>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:2.1;color:var(--ink)">
+          <li>몰라요</li>
+          <li>싫어요</li>
+          <li>그냥요</li>
+          <li>글쎄요</li>
+        </ul>
+      </div>
+      <!-- 피해야 할 행동 -->
+      <div style="background:#fff5f3;border:1.5px solid #f5cfc8;border-radius:12px;padding:12px 12px 10px">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--coral);margin-bottom:8px">🚫 피해야 할 행동</div>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:2.1;color:var(--ink)">
+          <li>고개만 끄덕이기</li>
+          <li>어깨 으쓱하기</li>
+          <li>무응답하기</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 대체 표현 -->
+    <div style="margin-top:12px">
+      <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--teal-d);margin-bottom:8px">✅ 이렇게 말해요</div>
+      <div style="background:#fff;border:1.5px solid var(--line);border-radius:10px;overflow:hidden">
+        <div style="display:flex;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line);gap:8px">
+          <span style="font-size:13px;flex:none;margin-top:1px">🔴</span>
+          <div style="font-size:13.5px;line-height:1.5">
+            <span style="color:#c0392b;font-weight:700">"몰라요"</span>
+            <span style="display:block;margin-top:4px;color:var(--teal-d)">🟢 <b>"아직 잘 모르지만 찾아보겠습니다."</b></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;padding:10px 12px;gap:8px">
+          <span style="font-size:13px;flex:none;margin-top:1px">🔴</span>
+          <div style="font-size:13.5px;line-height:1.5">
+            <span style="color:#c0392b;font-weight:700">"그냥요"</span>
+            <span style="display:block;margin-top:4px;color:var(--teal-d)">🟢 <b>"제가 그렇게 생각한 이유는요."</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1회차 -->
+<section class="page" id="p-s1">
+  <div class="card">
+    <div class="sec-k">1회차</div><div class="sec-t">마음 열기</div>
+    <div class="sec-h">우리 수업의 약속을 정하고, 첫 도슨트 인사를 완성해요.</div>
+    <label class="field"><b>우리의 약속 (서로 합의한 것)</b>
+      <textarea rows="3" data-k="s1_promises" placeholder="예) 발표 끝나면 무조건 박수 / 친구 발표에 좋았던 점 말해주기"></textarea></label>
+    <label class="field"><b>우리의 규칙 (반드시 지킬 기준)</b>
+      <textarea rows="3" data-k="s1_rules" placeholder="예) 발표 중 끼어들지 않기 / 휴대폰은 가방에"></textarea></label>
+    <label class="field"><b>내가 아는 횡성 — 떠오르는 것 전부!</b>
+      <textarea rows="3" data-k="s1_hoengseong" placeholder="예) 횡성호수길, 안흥찐빵, 한우축제, 우리 학교 가는 길…"></textarea></label>
+  </div>
+  <div class="card" style="background:#fff">
+    <div class="sec-k">첫 인사</div><div class="sec-t">나의 첫 도슨트 인사</div>
+    <div class="blankline">
+      "안녕하세요 — 횡성 청소년 도슨트 <input class="blank" data-k="s1_name" placeholder="이름" style="width:100px">입니다.<br>
+      제가 소개할 장소는 <input class="blank" data-k="s1_place" placeholder="장소" style="width:140px">입니다.<br>
+      이곳은 마치 <input class="blank" data-k="s1_simile" placeholder="비유" style="width:160px">같아요."
+    </div>
+    <div class="tip teal">💡 '마치 ~같아요' 한 마디는 듣는 사람 머릿속에 그림을 그려주는 도슨트의 마법!</div>
+  </div>
+</section>
+
+<!-- 2회차 -->
+<section class="page" id="p-s2">
+  <div class="card">
+    <div class="sec-k">2회차 · STEP 1</div><div class="sec-t">관찰의 눈 — 오늘의 짝꿍</div>
+    <div class="sec-h">아직 작품이 없으니 오늘은 짝꿍을 관찰해요! 말없이 30초, 짝꿍에게서 보이는 것 3가지 (옷 색깔 · 머리 모양 · 오늘의 분위기)</div>
+    <div class="obs"><span class="n">1</span><input class="box" data-k="s2_obs1" placeholder="예) 하늘색 티셔츠를 입었어요"></div>
+    <div class="obs"><span class="n">2</span><input class="box" data-k="s2_obs2" placeholder="예) 머리를 하나로 묶었어요"></div>
+    <div class="obs"><span class="n">3</span><input class="box" data-k="s2_obs3" placeholder="예) 오늘 웃는 얼굴이에요"></div>
+    <div class="tip">🌟 <b>도슨트의 관찰 약속</b> — 듣는 짝꿍이 기분 좋아지는 관찰만! 놀리거나 평가하는 말은 도슨트의 말이 아니에요.</div>
+  </div>
+  <div class="card">
+    <div class="sec-k">2회차 · STEP 2</div><div class="sec-t">작가 인터뷰 — 짝꿍 알아가기</div>
+    <div class="sec-h">작품 이야기는 나중에! 오늘은 작가가 어떤 사람인지 물어봐요. 문장 말고 키워드로 메모!</div>
+    <label class="field"><b>Q1. 요즘 제일 좋아하는 것은 뭐예요? (음식·놀이·노래 뭐든!)</b><textarea rows="2" data-k="s2_q1"></textarea></label>
+    <label class="field"><b>Q2. 횡성에서 제일 좋아하는 곳은 어디예요? 왜요?</b><textarea rows="2" data-k="s2_q2"></textarea></label>
+    <label class="field"><b>Q3. 나중에 어떤 작품을 그려보고 싶어요?</b><textarea rows="2" data-k="s2_q3"></textarea></label>
+  </div>
+  <div class="card" style="background:#fff">
+    <div class="sec-k">2회차 · STEP 3</div><div class="sec-t">작가 한 줄 소개</div>
+    <label class="field"><b>"제 짝꿍 <span data-partner>○○○</span> 작가는 ___한 친구예요."</b>
+      <textarea rows="2" data-k="s2_oneline" placeholder="예) 제 짝꿍 ○○ 작가는 안흥찐빵을 세상에서 제일 좋아하는, 웃음이 많은 친구예요."></textarea></label>
+  </div>
+</section>
+
+<!-- 3회차 -->
+<section class="page" id="p-s3">
+  <div class="card">
+    <div class="sec-k">3회차</div><div class="sec-t">3단 해설 초안</div>
+    <div class="sec-h">이번엔 진짜 작품 이야기! 작가에게 직접 물어보며 처음 · 가운데 · 끝, 세 덩어리 이야기를 만들어요.</div>
+    <div style="font-size:14px;font-weight:700;margin-bottom:6px">어떻게 시작할까? — 시작 방식을 골라요</div>
+    <div class="styleopts" id="styleOpts"></div>
+    <div class="styleex" id="styleEx" style="display:none"></div>
+    <button class="btn ghost" id="styleFill" style="display:none;margin-bottom:14px;font-size:14px;padding:11px">✏️ 이 방식의 시작 문장 틀 넣기</button>
+    <label class="field"><b>① 처음 — 인사하고 작품을 소개해요</b>
+      <textarea rows="2" data-k="s3_intro" placeholder="예) 여러분, 이 작품 앞에 잠깐 멈춰 주세요."></textarea></label>
+    <label class="field"><b>② 가운데 — 작가에게 물어본 작품의 이야기</b>
+      <textarea rows="4" data-k="s3_middle" placeholder="작가에게 물어보세요 — 무엇을, 왜 그렸는지 / 제일 아끼는 부분은 어딘지"></textarea></label>
+    <label class="field"><b>③ 끝 — 도슨트인 나의 해석 한 마디로 마무리</b>
+      <textarea rows="2" data-k="s3_ending" placeholder="예) 저는 이 그림을 보면 ~한 기분이 들어요."></textarea></label>
+    <div class="tip teal" id="memoRecall" style="display:none"></div>
+  </div>
+</section>
+
+<!-- 4회차 -->
+<section class="page" id="p-s4">
+  <div class="card" style="background:#fff">
+    <div class="sec-k">4회차</div><div class="sec-t">1분 해설 리허설</div>
+    <div class="sec-h">스톱워치를 켜고 3단 해설을 소리 내어 연습해요.</div>
+    <div id="timer4"></div>
+  </div>
+  <div class="card">
+    <div class="sec-k">셀프 체크</div><div class="sec-t">오늘 나의 도슨트 점검</div>
+    <label class="chk"><input type="checkbox" data-k="s4_voice">목소리가 뒤에 있는 사람까지 들렸어요</label>
+    <label class="chk"><input type="checkbox" data-k="s4_speed">너무 빠르지 않게, 또박또박 말했어요</label>
+    <label class="chk"><input type="checkbox" data-k="s4_eye">관람객(친구들)과 눈을 맞췄어요</label>
+    <label class="chk"><input type="checkbox" data-k="s4_simile">'마치 ~같아요' 비유를 한 번 넣었어요</label>
+    <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+      <b style="font-size:15px">오늘 나에게 별점!</b>
+      <div class="stars" id="stars"></div>
+    </div>
+    <label class="field"><b>다음에 더 잘하고 싶은 한 가지</b><textarea rows="2" data-k="s4_note"></textarea></label>
+  </div>
+</section>
+
+<!-- 5회차 -->
+<section class="page" id="p-s5">
+  <div class="card">
+    <div class="sec-k">5회차</div><div class="sec-t">해설 원고 만들기</div>
+    <div class="sec-h">지금까지 쓴 기록이 초안으로 합쳐져요. 이 원고가 나중에 QR 해설 영상의 대본이 됩니다!</div>
+    <button class="btn coral" id="assemble">✨ 지금까지 쓴 기록으로 초안 만들기</button>
+    <div class="note">초안이 만들어진 뒤 아래에서 자유롭게 고칠 수 있어요. (다시 누르면 새로 덮어써요)</div>
+    <div style="margin-top:14px">
+      <label class="field"><b>도슨트 해설 원고</b>
+        <textarea rows="10" data-k="s5_draft" placeholder="버튼을 누르거나 직접 써도 좋아요."></textarea></label>
+
+      <!-- AI 후보정 -->
+      <div id="aiRefineBox" style="display:none;margin-bottom:14px">
+        <button class="btn" id="aiRefineBtn" style="background:linear-gradient(135deg,#2F7E72,#1a5c52);font-size:15px">
+          🤖 AI로 문장 다듬기
+        </button>
+        <div class="note" style="margin-top:5px">원고를 자연스러운 도슨트 말투로 다듬어줘요. 내용은 그대로!</div>
+        <!-- 로딩 -->
+        <div id="aiLoading" style="display:none;text-align:center;padding:18px 0">
+          <div id="aiDots" style="font-size:26px;letter-spacing:4px">●●●</div>
+          <div style="font-size:13px;color:var(--mute);margin-top:6px" id="aiLoadMsg">AI가 원고를 읽고 있어요…</div>
+        </div>
+        <!-- 비교 뷰 -->
+        <div id="aiResult" style="display:none;margin-top:12px">
+          <div style="font-size:12px;font-weight:800;color:var(--mute);letter-spacing:1px;margin-bottom:6px">✏️ AI가 다듬은 원고 — 마음에 들면 적용해요</div>
+          <div id="aiResultText" style="background:#f0f8f6;border:1.5px solid var(--teal);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.85;white-space:pre-wrap;color:var(--ink)"></div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" id="aiApply" style="font-size:14px;padding:11px">✅ 이걸로 바꾸기</button>
+            <button class="btn ghost" id="aiDiscard" style="font-size:14px;padding:11px">↩ 원래대로</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field"><b>작가의 말 — <span data-partner>짝꿍</span>이 직접 남기는 한 마디</b>
+        <textarea rows="3" data-k="s5_artist"></textarea></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sec-k">키워드 연습</div><div class="sec-t">내가 고른 키워드로 외워요</div>
+    <div class="sec-h">외울 때 단서가 될 단어는 도슨트인 내가 정해요!</div>
+    <div class="kwbtns">
+      <button class="btn coral" id="kw5Split">✂️ 문장 나누기</button>
+      <button class="btn" id="kw5Mode">🎤 연습 모드</button>
+    </div>
+    <div class="kwstage" id="kw5Stage" style="display:none"></div>
+    <div id="kw5List"><div class="note">먼저 위에서 해설 원고를 만든 뒤, '문장 나누기'를 눌러 주세요.</div></div>
+    <div id="kw5Timer" style="display:none;margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- 6회차 -->
+<section class="page" id="p-s6">
+  <div class="card">
+    <div class="sec-k">6회차</div><div class="sec-t">도슨트 데뷔 — 촬영 대본</div>
+    <div class="sec-h">5회차 원고를 카메라 앞에서 말할 대본으로 다듬어요. 촬영한 영상은 QR코드가 되어 관람객에게 전해집니다!</div>
+    <button class="btn" id="pull5">📄 5회차 원고 가져오기</button>
+    <div style="margin-top:12px">
+      <label class="field"><b>나의 촬영 대본</b><textarea rows="10" data-k="s6_script"></textarea></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sec-k">키워드 연습</div><div class="sec-t">키워드만 보고 1분 도전!</div>
+    <div class="sec-h">카메라 앞에서는 종이를 못 봐요! 내가 고른 키워드만 보고 말하는 연습을 해요.</div>
+    <div class="kwbtns">
+      <button class="btn coral" id="kw6Split">✂️ 문장 나누기</button>
+      <button class="btn" id="kw6Mode">🎤 연습 모드</button>
+    </div>
+    <div class="kwstage" id="kw6Stage" style="display:none"></div>
+    <div id="kw6List"><div class="note">먼저 위에서 촬영 대본을 채운 뒤, '문장 나누기'를 눌러 주세요.</div></div>
+    <div id="kw6Timer" style="display:none;margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="sec-k">촬영 전 점검</div><div class="sec-t">카메라 앞에 서기 전에</div>
+    <label class="chk"><input type="checkbox" data-k="s6_okArtist"><span><b>작가에게 확인 받았어요</b> — "이렇게 소개해도 돼?" 짝꿍이 OK 했어요 🤝</span></label>
+    <label class="chk"><input type="checkbox" data-k="s6_cloth">옷차림과 자세를 점검했어요</label>
+    <label class="chk"><input type="checkbox" data-k="s6_line">첫 문장과 마지막 문장을 외웠어요</label>
+    <label class="chk"><input type="checkbox" data-k="s6_bow">시작 인사와 끝 인사를 연습했어요</label>
+    <div id="readyMsg" style="display:none;text-align:center;font-size:21px;font-weight:800;color:var(--teal);margin-top:12px">
+      🎬 준비 완료! 짝꿍 작품의 목소리가 되어 주세요!</div>
+  </div>
+  <div class="card" style="background:#fff">
+    <div class="sec-k">제출하기</div><div class="sec-t">선생님께 카톡으로 보내기</div>
+    <div class="sec-h">버튼을 누르면 내 워크북 전체가 복사돼요. 카카오톡 대화창에 붙여넣기 하면 제출 끝!</div>
+    <button class="btn coral" id="copyAll">📋 내 워크북 복사하기</button>
+  </div>
+</section>
+
+<footer>쓴 내용은 이 휴대폰에 자동 저장돼요 · 붓끝에서 목소리로</footer>
+</div>
+
+<div id="capModal">
+  <img id="capImg" alt="워크지 캡처 이미지">
+  <div class="hint">📷 이미지를 <b>꾹 눌러서</b> 사진에 저장한 뒤,<br>카톡으로 선생님께 보내 주세요!</div>
+  <div class="row">
+    <a class="btn" id="capDl" download="도슨트워크북.png">⬇ 이미지 저장</a>
+    <button class="btn ghost" id="capClose">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="docent-workbook-kakao-v1";
+var mem={}; var canStore=false;
+try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); canStore=true; }catch(e){}
+
+function load(){ if(canStore){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } } return mem; }
+function persist(d){ if(canStore){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} } else { mem=d; } }
+var data=load();
+
+var saveEl=document.getElementById("save"), saveT=null;
+function save(){
+  persist(data);
+  saveEl.textContent="저장됐어요 ✓";
+  clearTimeout(saveT); saveT=setTimeout(function(){ saveEl.textContent=""; },1500);
+}
+function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+
+/* 입력 바인딩 */
+document.querySelectorAll("[data-k]").forEach(function(el){
+  var k=el.getAttribute("data-k");
+  if(el.type==="checkbox"){
+    el.checked=!!data[k];
+    if(el.checked) el.closest(".chk").classList.add("on");
+    el.addEventListener("change",function(){
+      data[k]=el.checked; el.closest(".chk").classList.toggle("on",el.checked);
+      save(); refresh();
+    });
+  }else{
+    el.value=data[k]||"";
+    el.addEventListener("input",function(){ data[k]=el.value; save(); refresh(); });
+  }
+});
+
+/* 별점 */
+var starWrap=document.getElementById("stars");
+for(var i=1;i<=5;i++){
+  (function(n){
+    var b=document.createElement("button"); b.textContent="⭐"; b.setAttribute("aria-label","별 "+n+"개");
+    b.addEventListener("click",function(){ data.s4_stars=(data.s4_stars===n?0:n); save(); paintStars(); refresh(); });
+    starWrap.appendChild(b);
+  })(i);
+}
+function paintStars(){
+  var v=data.s4_stars||0;
+  starWrap.querySelectorAll("button").forEach(function(b,idx){ b.classList.toggle("on",idx<v); });
+}
+paintStars();
+
+/* 탭 */
+var TABS=[["info","안내"],["cover","표지"],["s1","1회차"],["s2","2회차"],["s3","3회차"],["s4","4회차"],["s5","5회차"],["s6","6회차"]];
+var TABNAME={info:"안내",cover:"표지",s1:"1회차",s2:"2회차",s3:"3회차",s4:"4회차",s5:"5회차",s6:"6회차"};
+var nav=document.getElementById("nav"); var cur="info";
+TABS.forEach(function(t){
+  var b=document.createElement("button"); b.id="tab-"+t[0];
+  b.addEventListener("click",function(){ show(t[0]); });
+  nav.appendChild(b);
+});
+function doneOf(id){
+  switch(id){
+    case "info": return true;
+    case "cover": return !!(data.me&&data.partner);
+    case "s1": return !!(data.s1_name&&data.s1_place&&data.s1_simile);
+    case "s2": return !!(data.s2_q1&&data.s2_oneline);
+    case "s3": return !!(data.s3_intro&&data.s3_middle&&data.s3_ending);
+    case "s4": return (data.s4_stars||0)>0;
+    case "s5": return !!data.s5_draft;
+    case "s6": return !!(data.s6_script&&data.s6_okArtist);
+  } return false;
+}
+function show(id){
+  cur=id;
+  TABS.forEach(function(t){
+    document.getElementById("p-"+t[0]).classList.toggle("on",t[0]===id);
+    document.getElementById("tab-"+t[0]).classList.toggle("on",t[0]===id);
+  });
+  window.scrollTo(0,0);
+}
+function refresh(){
+  TABS.forEach(function(t){
+    var b=document.getElementById("tab-"+t[0]);
+    b.innerHTML=t[1]+(doneOf(t[0])?" ●":"");
+  });
+  document.querySelectorAll("[data-partner]").forEach(function(s){ s.textContent=data.partner||"○○○"; });
+  var m=document.getElementById("memoRecall");
+  if(data.s2_q1||data.s2_q2||data.s2_q3){
+    m.style.display="block";
+    m.innerHTML="📌 <b>2회차에 짝꿍에 대해 알게 된 것</b><br>"
+      +(data.s2_q1?("좋아하는 것: "+esc(data.s2_q1)+"<br>"):"")
+      +(data.s2_q2?("횡성 최애 장소: "+esc(data.s2_q2)+"<br>"):"")
+      +(data.s2_q3?("그려보고 싶다던 작품: "+esc(data.s2_q3)):"");
+  } else m.style.display="none";
+  document.getElementById("readyMsg").style.display=doneOf("s6")?"block":"none";
+  // 초안이 있으면 AI 다듬기 버튼 항상 표시
+  var aiBox=document.getElementById("aiRefineBox");
+  if(aiBox) aiBox.style.display=(data.s5_draft&&data.s5_draft.trim())?"block":"none";
+}
+
+/* 안내 → 표지 이동 */
+document.getElementById("infoNext").addEventListener("click",function(){ show("cover"); });
+document.getElementById("assemble").addEventListener("click",function(){
+  var p=data.partner||"짝꿍", me=data.me||"○○○", L=[];
+  L.push("안녕하세요, 횡성 청소년 도슨트 "+me+"입니다.");
+  if(data.s2_oneline) L.push(data.s2_oneline.trim());
+  else L.push("오늘은 "+p+" 작가의 작품을 소개해 드릴게요.");
+  L.push("");
+  if(data.s3_intro) L.push(data.s3_intro);
+  if(data.s3_middle) L.push(data.s3_middle);
+  if(data.s3_ending) L.push(data.s3_ending);
+  L.push(""); L.push("들어주셔서 감사합니다. 지금까지 도슨트 "+me+"였습니다.");
+  data.s5_draft=L.join("\n");
+  document.querySelector('[data-k="s5_draft"]').value=data.s5_draft;
+  save(); refresh(); toast("초안이 만들어졌어요! ✨");
+  document.getElementById("aiRefineBox").style.display="block";
+  document.getElementById("aiResult").style.display="none";
+});
+
+/* ───── AI 문장 다듬기 ───── */
+var aiPending=null;
+var aiLoadMsgs=["AI가 원고를 읽고 있어요…","도슨트 말투로 다듬는 중…","자연스러운 문장 만드는 중…","거의 다 됐어요! ✨"];
+document.getElementById("s5_draft_watch")||
+  document.querySelector('[data-k="s5_draft"]').addEventListener("input",function(){
+    var box=document.getElementById("aiRefineBox");
+    if(this.value.trim()) box.style.display="block"; else box.style.display="none";
+    document.getElementById("aiResult").style.display="none";
+  });
+
+document.getElementById("aiRefineBtn").addEventListener("click",function(){
+  var draft=(data.s5_draft||"").trim();
+  if(!draft){ toast("먼저 초안을 만들거나 직접 원고를 써 주세요!"); return; }
+  var loading=document.getElementById("aiLoading");
+  var result=document.getElementById("aiResult");
+  var btn=document.getElementById("aiRefineBtn");
+  btn.disabled=true; btn.textContent="⏳ 다듬는 중…";
+  loading.style.display="block"; result.style.display="none";
+  // 로딩 메시지 순환
+  var mi=0;
+  var msgEl=document.getElementById("aiLoadMsg");
+  var msgT=setInterval(function(){ mi=(mi+1)%aiLoadMsgs.length; msgEl.textContent=aiLoadMsgs[mi]; },1800);
+  // 점 애니메이션
+  var dots=["●●●","○●●","●○●","●●○"]; var di=0;
+  var dotsEl=document.getElementById("aiDots");
+  var dotsT=setInterval(function(){ dotsEl.textContent=dots[di=(di+1)%dots.length]; },400);
+
+  fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-6",
+      max_tokens:1000,
+      system:"당신은 초등·중학생 청소년 도슨트의 스피치 코치입니다.\n"
+            +"다음 원칙으로 원고를 다듬어 주세요:\n"
+            +"1. 내용(사실, 이름, 장소)은 절대 바꾸지 않는다\n"
+            +"2. 어색한 문장·중복 표현을 자연스럽게 다듬는다\n"
+            +"3. 청소년이 큰 소리로 말하기 좋은 호흡으로 문장을 다듬는다\n"
+            +"4. 너무 어려운 단어는 쉬운 말로 바꾼다\n"
+            +"5. 결과는 다듬은 원고 텍스트만 출력한다 (설명·코멘트 없이)",
+      messages:[{role:"user",content:"다음 도슨트 해설 원고를 위 원칙으로 다듬어 주세요:\n\n"+draft}]
+    })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    clearInterval(msgT); clearInterval(dotsT);
+    loading.style.display="none";
+    btn.disabled=false; btn.textContent="🤖 AI로 문장 다듬기";
+    var refined=(d.content&&d.content[0]&&d.content[0].text)||"";
+    if(!refined){ toast("다듬기에 실패했어요. 다시 시도해 주세요."); return; }
+    aiPending=refined;
+    document.getElementById("aiResultText").textContent=refined;
+    result.style.display="block";
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  })
+  .catch(function(){
+    clearInterval(msgT); clearInterval(dotsT);
+    loading.style.display="none";
+    btn.disabled=false; btn.textContent="🤖 AI로 문장 다듬기";
+    toast("인터넷 연결을 확인하고 다시 눌러 주세요.");
+  });
+});
+
+document.getElementById("aiApply").addEventListener("click",function(){
+  if(!aiPending) return;
+  data.s5_draft=aiPending;
+  document.querySelector('[data-k="s5_draft"]').value=aiPending;
+  save(); refresh();
+  document.getElementById("aiResult").style.display="none";
+  aiPending=null;
+  toast("원고가 바뀌었어요! 직접 더 고쳐도 돼요 ✏️");
+});
+document.getElementById("aiDiscard").addEventListener("click",function(){
+  document.getElementById("aiResult").style.display="none";
+  aiPending=null;
+  toast("원래 원고를 유지했어요");
+});
+
+/* 5회차 원고 → 6회차 대본 */
+document.getElementById("pull5").addEventListener("click",function(){
+  data.s6_script=data.s5_draft||"";
+  document.querySelector('[data-k="s6_script"]').value=data.s6_script;
+  save(); refresh(); toast(data.s5_draft?"원고를 가져왔어요!":"5회차 원고가 아직 비어 있어요");
+});
+
+/* 전체 복사 (카톡 제출) */
+document.getElementById("copyAll").addEventListener("click",function(){
+  var t=[];
+  t.push("🎨 나의 도슨트 워크북 — "+(data.me||"이름없음")+" (팀 "+(data.team||"-")+")");
+  t.push("짝꿍(작가): "+(data.partner||"-"));
+  t.push("────────────");
+  t.push("[1회차 첫 인사] 안녕하세요, 횡성 청소년 도슨트 "+(data.s1_name||"___")+"입니다. 제가 소개할 장소는 "+(data.s1_place||"___")+"입니다. 이곳은 마치 "+(data.s1_simile||"___")+" 같아요.");
+  t.push("[2회차 짝꿍 관찰] "+[data.s2_obs1,data.s2_obs2,data.s2_obs3].filter(Boolean).join(" / "));
+  t.push("[2회차 작가 인터뷰] 좋아하는 것: "+(data.s2_q1||"-")+" / 횡성 최애: "+(data.s2_q2||"-")+" / 그리고 싶은 작품: "+(data.s2_q3||"-"));
+  t.push("[2회차 작가 한 줄 소개] "+(data.s2_oneline||"-"));
+  t.push("[3회차 3단 해설] ① "+(data.s3_intro||"-")+" ② "+(data.s3_middle||"-")+" ③ "+(data.s3_ending||"-"));
+  t.push("[4회차 별점] "+"⭐".repeat(data.s4_stars||0)+(data.s4_note?(" / 다음 목표: "+data.s4_note):""));
+  t.push("────────────");
+  t.push("[해설집 원고]"); t.push(data.s5_draft||"(아직 없음)");
+  if(data.s5_artist){ t.push("— 작가의 말 — "+data.s5_artist); }
+  t.push("[작가 확인] "+(data.s6_okArtist?"받았어요 ✅":"아직 ⬜"));
+  copyText(t.join("\n"),"복사 완료! 카톡 대화창에 붙여넣기 하세요 📋");
+});
+function copyText(text,okMsg){
+  function ok(){ toast(okMsg); }
+  function fail(){ toast("복사가 안 되면 길게 눌러 직접 복사해 주세요"); }
+  function legacy(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ document.execCommand("copy")?ok():fail(); }catch(e){ fail(); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok,legacy);
+  } else legacy();
+}
+
+/* ───── 1분 스톱워치 (재사용 가능) ───── */
+function createTimer(container,compact){
+  var left=60,running=false,tick=null;
+  var root=document.createElement("div"); root.className="timer"+(compact?" compact":"");
+  var num=document.createElement("div"); num.className="num"; root.appendChild(num);
+  var bar=document.createElement("div"); bar.className="bar";
+  var fill=document.createElement("i"); bar.appendChild(fill); root.appendChild(bar);
+  var row=document.createElement("div"); row.className="trow";
+  var go=document.createElement("button"); go.className="btn";
+  var rs=document.createElement("button"); rs.className="btn ghost"; rs.textContent="처음으로";
+  row.appendChild(go); row.appendChild(rs); root.appendChild(row);
+  container.appendChild(root);
+  function paint(){
+    num.textContent=left===0?"끝!":left+"초";
+    num.style.color=left===0?"var(--coral)":"var(--ink)";
+    fill.style.width=((60-left)/60*100)+"%";
+    go.textContent=running?"잠깐 멈춤":(left===60?"1분 해설 시작!":(left===0?"다시 하기":"다시 시작"));
+  }
+  go.addEventListener("click",function(){
+    if(left===0) left=60;
+    running=!running;
+    clearInterval(tick);
+    if(running){ tick=setInterval(function(){ left--; if(left<=0){ left=0; running=false; clearInterval(tick);} paint(); },1000); }
+    paint();
+  });
+  rs.addEventListener("click",function(){ running=false; clearInterval(tick); left=60; paint(); });
+  paint();
+}
+createTimer(document.getElementById("timer4"),false);
+createTimer(document.getElementById("kw5Timer"),true);
+createTimer(document.getElementById("kw6Timer"),true);
+
+/* ───── 각 워크지 하단 툴바: 복사(카톡) · 프린트 · 캡처 ───── */
+TABS.forEach(function(t){
+  var sec=document.getElementById("p-"+t[0]);
+  var bar=document.createElement("div"); bar.className="toolbar";
+
+  // 📋 내용 복사 (카톡 보내기)
+  var kb=document.createElement("button"); kb.className="btn ghost"; kb.textContent="📋 복사·카톡전송";
+  kb.addEventListener("click",function(){
+    copyText(mailBody(t[0]),"복사됐어요! 카톡 대화창에 붙여넣기 하세요 📋");
+  });
+
+  // 🖨️ 워크지 프린트
+  var pb=document.createElement("button"); pb.className="btn ghost"; pb.textContent="🖨️ 워크지 프린트";
+  pb.addEventListener("click",function(){ printSection(t[0]); });
+
+  // 📷 화면 캡처
+  var cb=document.createElement("button"); cb.className="btn ghost"; cb.textContent="📷 캡처저장";
+  cb.addEventListener("click",function(){ capture(t[0]); });
+
+  bar.appendChild(kb); bar.appendChild(pb); bar.appendChild(cb);
+  sec.appendChild(bar);
+});
+
+function v(k){ return (data[k]||"").trim()||"-"; }
+function ck(k){ return data[k]?"✅":"⬜"; }
+function mailBody(id){
+  var L=["🎨 도슨트 워크북 제출","이름: "+v("me")+" / 팀: "+v("team")+" / 짝꿍(작가): "+v("partner"),"제출 워크지: "+TABNAME[id],"────────────"];
+  switch(id){
+    case "cover":
+      L.push('작가의 권리 약속을 확인했어요: "이렇게 소개해도 돼?"'); break;
+    case "s1":
+      L.push("[우리의 약속] "+v("s1_promises"));
+      L.push("[우리의 규칙] "+v("s1_rules"));
+      L.push("[내가 아는 횡성] "+v("s1_hoengseong"));
+      L.push("[첫 인사] 안녕하세요, 횡성 청소년 도슨트 "+v("s1_name")+"입니다. 제가 소개할 장소는 "+v("s1_place")+"입니다. 이곳은 마치 "+v("s1_simile")+" 같아요."); break;
+    case "s2":
+      L.push("[짝꿍 관찰 3가지] "+[data.s2_obs1,data.s2_obs2,data.s2_obs3].filter(Boolean).join(" / "));
+      L.push("[Q1 요즘 좋아하는 것] "+v("s2_q1"));
+      L.push("[Q2 횡성 최애 장소] "+v("s2_q2"));
+      L.push("[Q3 그려보고 싶은 작품] "+v("s2_q3"));
+      L.push("[작가 한 줄 소개] "+v("s2_oneline")); break;
+    case "s3":
+      L.push("[① 처음] "+v("s3_intro"));
+      L.push("[② 가운데] "+v("s3_middle"));
+      L.push("[③ 끝] "+v("s3_ending")); break;
+    case "s4":
+      L.push("목소리 "+ck("s4_voice")+" / 속도 "+ck("s4_speed")+" / 눈맞춤 "+ck("s4_eye")+" / 비유 "+ck("s4_simile"));
+      L.push("오늘 나의 별점: "+"⭐".repeat(data.s4_stars||0));
+      L.push("[다음 목표] "+v("s4_note")); break;
+    case "s5":
+      L.push("[해설집 원고]"); L.push(v("s5_draft"));
+      L.push("[작가의 말] "+v("s5_artist")); break;
+    case "s6":
+      L.push("[촬영 대본]"); L.push(v("s6_script"));
+      L.push("작가 확인 "+ck("s6_okArtist")+" / 옷차림 "+ck("s6_cloth")+" / 첫·끝 문장 "+ck("s6_line")+" / 인사 연습 "+ck("s6_bow")); break;
+  }
+  return L.join("\n");
+}
+/* ───── 프린트 (해당 워크지만) ───── */
+function printSection(id){
+  var el=document.getElementById("p-"+id);
+  var title="도슨트 워크북 — "+(data.me||"")+" / "+TABNAME[id];
+  var content=el.innerHTML;
+  var printWin=window.open("","_blank","width=800,height=900");
+  if(!printWin){ toast("팝업이 차단됐어요. 브라우저 설정에서 팝업을 허용해 주세요"); return; }
+  printWin.document.write(
+    '<!DOCTYPE html><html lang="ko"><head>'
+    +'<meta charset="UTF-8"><meta name="viewport" content="width=device-width">'
+    +'<title>'+title+'</title>'
+    +'<style>'
+    +'*{box-sizing:border-box} body{margin:20px;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:13px;line-height:1.65;color:#26323A}'
+    +':root{--bg:#E8EFEA;--paper:#FFFDF7;--ink:#26323A;--teal:#2F7E72;--teal-d:#23615A;--hl:#FFE066;--coral:#E96D4F;--mute:#7C8A86;--line:#D8E2DC}'
+    +'.card{background:#FFFDF7;border:1px solid #D8E2DC;border-radius:12px;padding:14px;margin:10px 0;break-inside:avoid}'
+    +'.sec-k{font-size:10px;letter-spacing:2px;color:#2F7E72;font-weight:700}'
+    +'.sec-t{font-size:18px;font-weight:800;margin:2px 0 4px}'
+    +'.sec-h{font-size:12px;color:#7C8A86;margin-bottom:10px}'
+    +'label.field{display:block;margin-bottom:10px}'
+    +'label.field b{display:block;font-size:12px;margin-bottom:4px}'
+    +'textarea,input{width:100%;font-family:inherit;font-size:13px;border:1px solid #D8E2DC;border-radius:8px;padding:8px 10px;background:#f9f9f9;resize:none}'
+    +'.blankline{font-size:15px;line-height:2.7}'
+    +'input.blank{border:none;border-bottom:2px solid #FFE066;background:transparent;font-size:15px;text-align:center;width:130px}'
+    +'.tip{font-size:12px;background:rgba(255,224,102,.25);border-radius:8px;padding:8px 10px;margin-top:8px}'
+    +'.tip.teal{background:rgba(47,126,114,.08)}'
+    +'.chk{display:flex;gap:8px;align-items:flex-start;border:1px solid #D8E2DC;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}'
+    +'.chk input{width:15px;height:15px;margin-top:2px;flex:none}'
+    +'.obs{display:flex;align-items:center;gap:8px;margin-bottom:6px}'
+    +'.obs .n{font-size:16px;font-weight:800;color:#2F7E72;width:18px;flex:none}'
+    +'.wall{background:#fff;border:1px solid #D8E2DC;border-left:5px solid #2F7E72;border-radius:6px;padding:12px;margin-bottom:8px}'
+    +'.wall .wt{font-size:16px;font-weight:800} .wall .ws{font-size:11px;color:#7C8A86} .wall .wb{font-size:13px;line-height:1.8;margin-top:8px;white-space:pre-wrap}'
+    +'.btn,.toolbar,.stars button:not(.on){display:none}'
+    +'h1{font-size:22px;margin:2px 0} .kicker{font-size:10px;letter-spacing:2px;color:#23615A;font-weight:700}'
+    +'</style></head><body>'
+    +'<div style="margin-bottom:14px"><div class="kicker">붓끝에서 목소리로 · 청소년 도슨트의 횡성 이야기</div><h1>나의 도슨트 워크북</h1><div style="font-size:11px;color:#7C8A86">이름: '+(data.me||"　　　　")+'  /  짝꿍(작가): '+(data.partner||"　　　　")+'  /  팀: '+(data.team||"　")+'팀</div></div>'
+    +content
+    +'</body></html>'
+  );
+  printWin.document.close();
+  setTimeout(function(){ printWin.focus(); printWin.print(); },600);
+  toast("프린트 창이 열려요 🖨️");
+}
+
+/* ───── 화면 캡처 ───── */
+function capture(id){
+  if(typeof html2canvas==="undefined"){ toast("지금은 캡처가 안 돼요. 휴대폰 스크린샷을 이용해 주세요"); return; }
+  toast("캡처하는 중… 📷");
+  var el=document.getElementById("p-"+id);
+  html2canvas(el,{backgroundColor:"#E8EFEA",scale:2,useCORS:true}).then(function(cv){
+    var url=cv.toDataURL("image/png");
+    document.getElementById("capImg").src=url;
+    var dl=document.getElementById("capDl");
+    dl.href=url; dl.setAttribute("download","도슨트워크북_"+(data.me||"")+"_"+TABNAME[id]+".png");
+    document.getElementById("capModal").style.display="flex";
+  }).catch(function(){ toast("캡처에 실패했어요. 휴대폰 스크린샷을 이용해 주세요"); });
+}
+document.getElementById("capClose").addEventListener("click",function(){
+  document.getElementById("capModal").style.display="none";
+});
+
+/* ───── 키워드 연습 — 내가 직접 고르기 ─────
+   1단계: 문장 나누기 → 단어를 톡톡 눌러 내 키워드 선택
+   2단계: 연습 모드 → 내가 고른 키워드만 보고 말하기, 카드를 누르면 문장 확인 */
+function splitSentences(t){
+  return t.split(/[.!?\u2026\n]+/).map(function(s){return s.trim();}).filter(function(s){return s.length>=2;});
+}
+function kwSetup(srcKey,stateKey,listId,stageId,timerId,splitBtn,modeBtn){
+  var mode="pick";
+  function state(){
+    var st=data[stateKey];
+    if(!st||typeof st!=="object"){ st={src:"",sel:[]}; data[stateKey]=st; }
+    return st;
+  }
+  function doSplit(){
+    var text=(data[srcKey]||"").trim();
+    if(!text){ toast("원고가 아직 비어 있어요. 먼저 원고를 채워 주세요"); return; }
+    var st=state();
+    var sents=splitSentences(text);
+    if(st.src!==text){
+      st.src=text;
+      st.sel=sents.map(function(){ return []; });
+      toast("문장 "+sents.length+"줄! 외울 단서가 될 단어를 골라 보세요");
+    }
+    mode="pick"; save(); render();
+  }
+  function toggleMode(){
+    var st=state();
+    if(!st.src){ toast("먼저 '문장 나누기'를 눌러 주세요"); return; }
+    if(mode==="pick"){
+      var picked=st.sel.some(function(a){ return a.length>0; });
+      if(!picked){ toast("키워드를 한 개라도 골라야 연습할 수 있어요!"); return; }
+      mode="practice";
+    } else { mode="pick"; }
+    render();
+  }
+  function render(){
+    var st=state();
+    var list=document.getElementById(listId);
+    var stage=document.getElementById(stageId);
+    var timer=document.getElementById(timerId);
+    list.innerHTML="";
+    if(!st.src){
+      stage.style.display="none"; timer.style.display="none";
+      list.innerHTML='<div class="note">먼저 원고를 만든 뒤, \'문장 나누기\'를 눌러 주세요.</div>';
+      return;
+    }
+    var sents=splitSentences(st.src);
+    while(st.sel.length<sents.length) st.sel.push([]);
+    stage.style.display="block";
+    document.getElementById(modeBtn).textContent = mode==="pick" ? "🎤 연습 모드" : "✏️ 키워드 고치기";
+    if(mode==="pick"){
+      stage.innerHTML="1단계 · 문장마다 <b>외울 단서 단어</b>를 톡톡 눌러 고르세요 (문장당 1~3개 추천)";
+      timer.style.display="none";
+      sents.forEach(function(s,si){
+        var row=document.createElement("div"); row.className="kwrow";
+        var numEl=document.createElement("div"); numEl.className="kwnum"; numEl.textContent=(si+1)+"번 문장";
+        var wordsEl=document.createElement("div"); wordsEl.className="kwwords";
+        s.split(/\s+/).forEach(function(w,wi){
+          var b=document.createElement("button"); b.className="kwword"; b.textContent=w;
+          if(st.sel[si].indexOf(wi)>=0) b.classList.add("on");
+          b.addEventListener("click",function(){
+            var arr=st.sel[si]; var at=arr.indexOf(wi);
+            if(at>=0) arr.splice(at,1); else arr.push(wi);
+            b.classList.toggle("on",at<0);
+            save();
+          });
+          wordsEl.appendChild(b);
+        });
+        row.appendChild(numEl); row.appendChild(wordsEl);
+        list.appendChild(row);
+      });
+    } else {
+      stage.innerHTML="2단계 · <b>키워드만 보고</b> 문장을 소리 내어 말해요! 막히면 카드를 눌러 확인 👆";
+      timer.style.display="block";
+      sents.forEach(function(s,si){
+        var row=document.createElement("div"); row.className="kwrow practice";
+        var numEl=document.createElement("div"); numEl.className="kwnum"; numEl.textContent=(si+1)+"번";
+        var chips=document.createElement("div"); chips.className="kwchips";
+        var words=s.split(/\s+/);
+        var sel=st.sel[si].slice().sort(function(a,b){return a-b;});
+        if(sel.length){
+          sel.forEach(function(wi){
+            if(words[wi]!==undefined){
+              var c=document.createElement("span"); c.className="kwchip"; c.textContent=words[wi];
+              chips.appendChild(c);
+            }
+          });
+        } else {
+          var c=document.createElement("span"); c.className="kwchip"; c.style.opacity=".5"; c.textContent="(고른 키워드 없음)";
+          chips.appendChild(c);
+        }
+        var sent=document.createElement("div"); sent.className="kwsent"; sent.textContent=s+".";
+        row.appendChild(numEl); row.appendChild(chips); row.appendChild(sent);
+        row.addEventListener("click",function(){ row.classList.toggle("open"); });
+        list.appendChild(row);
+      });
+    }
+  }
+  document.getElementById(splitBtn).addEventListener("click",doSplit);
+  document.getElementById(modeBtn).addEventListener("click",toggleMode);
+  if(state().src) render();
+}
+kwSetup("s5_draft","kw5","kw5List","kw5Stage","kw5Timer","kw5Split","kw5Mode");
+kwSetup("s6_script","kw6","kw6List","kw6Stage","kw6Timer","kw6Split","kw6Mode");
+
+/* ───── 시작 방식 고르기 (3회차) ───── */
+var STYLES={
+  q:{icon:"❓",name:"질문으로",desc:"관람객에게 질문을 던져서 작품 앞에 멈추게 해요.",
+     ex:"\"여러분은 비 오는 날을 좋아하세요? 이 작품 속 하늘을 한번 봐 주세요.\"",
+     tpl:function(){ return "여러분은 ______을(를) 좋아하세요? 이 작품을 한번 봐 주세요."; }},
+  d:{icon:"🔍",name:"묘사로",desc:"작품에 보이는 것을 그림 그리듯 말해요.",
+     ex:"\"파란 하늘 아래, 노란 우산 하나가 둥둥 떠 있어요.\"",
+     tpl:function(){ return "이 작품에는 ______이(가) 보여요. 마치 ______ 같아요."; }},
+  i:{icon:"💡",name:"정보로",desc:"작가나 작품의 재미있는 사실로 시작해요.",
+     ex:"\"이 작품은 OO 작가가 제일 좋아하는 안흥찐빵을 그린 작품이에요.\"",
+     tpl:function(){ return "이 작품은 "+(data.partner||"____")+" 작가가 ______ 작품이에요."; }},
+};
+var styleOpts=document.getElementById("styleOpts");
+Object.keys(STYLES).forEach(function(key){
+  var s=STYLES[key];
+  var b=document.createElement("button"); b.className="styleopt"; b.setAttribute("data-style",key);
+  b.innerHTML="<span>"+s.icon+"</span>"+s.name+"<br>시작하기";
+  b.addEventListener("click",function(){ data.s3_style=key; save(); paintStyle(); });
+  styleOpts.appendChild(b);
+});
+function paintStyle(){
+  var key=data.s3_style;
+  styleOpts.querySelectorAll(".styleopt").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-style")===key);
+  });
+  var ex=document.getElementById("styleEx"), fill=document.getElementById("styleFill");
+  if(key&&STYLES[key]){
+    ex.style.display="block"; fill.style.display="block";
+    ex.innerHTML="<b>"+STYLES[key].icon+" "+STYLES[key].name+" 시작하기</b> — "+esc(STYLES[key].desc)+"<br>예) "+esc(STYLES[key].ex);
+  } else { ex.style.display="none"; fill.style.display="none"; }
+}
+document.getElementById("styleFill").addEventListener("click",function(){
+  var key=data.s3_style;
+  if(!key||!STYLES[key]) return;
+  var ta=document.querySelector('[data-k="s3_intro"]');
+  if(ta.value.trim()){ toast("①번 칸에 이미 글이 있어요. 지운 뒤 누르면 틀이 들어가요"); return; }
+  ta.value=STYLES[key].tpl();
+  data.s3_intro=ta.value;
+  save(); refresh(); toast("틀이 들어갔어요! 빈칸(______)을 내 말로 채워요 ✏️");
+});
+paintStyle();
+
+/* 토스트 */
+var toastEl=document.getElementById("toast"),toastT=null;
+function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove("show"); },2200); }
+
+refresh(); show("info");
+})();
+</script>
+</body>
+</html>
